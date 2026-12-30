@@ -117,6 +117,7 @@ In principe worden attributen alleen gebruikt bij het aanmaken of bijwerken van 
 | BusinessUnitId | ✏️ Vaste waarde | Object-ID van de business unit | ✏️ |
 | parentsystemuserid | ✏️ Manager uit het primaire contract | De connector zoekt het Dynamics-ID van de manager op | ✏️ |
 | Test1 | ✏️ | Testveld | ✏️ |
+| Test2 | ✏️ | Testveld | ✏️ |
 
 ## Permissies
 
