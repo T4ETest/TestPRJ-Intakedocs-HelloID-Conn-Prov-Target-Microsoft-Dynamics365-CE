@@ -93,6 +93,7 @@ The correlation configuration is used to specify which properties will be used t
 The field mapping can be imported by using the _fieldMapping.json_ file.
 
 - **Test1**: Toevoegen van testveld
+- **Test2**: Toevoegen van testveld
 
 ### Account Reference
 
