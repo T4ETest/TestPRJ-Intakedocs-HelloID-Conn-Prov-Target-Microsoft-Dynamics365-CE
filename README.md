@@ -92,6 +92,8 @@ The correlation configuration is used to specify which properties will be used t
 
 The field mapping can be imported by using the _fieldMapping.json_ file.
 
+- **Test1**: Toevoegen van testveld
+
 ### Account Reference
 
 The account reference is populated with the property `systemuserid` property from _Microsoft-Dynamics365-CE_
