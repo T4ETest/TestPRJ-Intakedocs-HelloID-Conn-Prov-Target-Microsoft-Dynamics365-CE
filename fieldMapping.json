@@ -152,6 +152,23 @@
           "StoreInAccountData": false
         }
       ]
+    },
+    {
+      "Name": "Test1",
+      "Description": "Testveld",
+      "Type": "Text",
+      "MappingActions": [
+        {
+          "MapForActions": [
+            "Create",
+            "Update"
+          ],
+          "MappingMode": "Fixed",
+          "Value": "\"Test\"",
+          "UsedInNotifications": false,
+          "StoreInAccountData": false
+        }
+      ]
     }
   ],
   "UniqueFieldNames": []

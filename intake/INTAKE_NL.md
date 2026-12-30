@@ -116,6 +116,7 @@ In principe worden attributen alleen gebruikt bij het aanmaken of bijwerken van 
 | Address1_telephone1 | ✏️ Person.Contact.Business.Phone.Fixed | | ✏️ |
 | BusinessUnitId | ✏️ Vaste waarde | Object-ID van de business unit | ✏️ |
 | parentsystemuserid | ✏️ Manager uit het primaire contract | De connector zoekt het Dynamics-ID van de manager op | ✏️ |
+| Test1 | ✏️ | Testveld | ✏️ |
 
 ## Permissies
 
