@@ -1,0 +1,60 @@
+##############################
+# Proefworkflow intakedocument
+# Template en bouwscript komen uit T4ETest/.github, er is niets nodig uit de Tools4everBV-organisatie.
+#
+# Pull request : bouwt het Word-bestand, te downloaden onder "Artifacts" bij de run
+# Handmatig    : bouwt het Word-bestand en maakt een prerelease met het bestand erbij
+##############################
+name: Intake test
+
+on:
+  pull_request:
+    paths: ['intake/**', 'configuration.json', 'fieldMapping.json']
+  workflow_dispatch:
+    inputs:
+      versie:
+        description: 'Versienummer voor de testrelease, bijvoorbeeld 0.0.1'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    env:
+      VERSIE: ${{ inputs.versie || 'concept' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: T4ETest/.github
+          path: .t4e
+          sparse-checkout: intake-template
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Bouw Word-bestand
+        run: |
+          pip install -q -r .t4e/intake-template/requirements.txt
+          for md in intake/INTAKE_*.md; do
+            python .t4e/intake-template/build_intake.py "$md" --versie "$VERSIE" --uit dist \
+              --template .t4e/intake-template/Tools4ever-intake.dotx
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intake-word
+          path: dist/*.docx
+
+      - name: Maak testrelease
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${VERSIE#v}" dist/*.docx --target "$GITHUB_SHA" --prerelease \
+            --title "v${VERSIE#v}" --notes "Testrelease met intakedocument"
