@@ -118,6 +118,7 @@ In principe worden attributen alleen gebruikt bij het aanmaken of bijwerken van 
 | parentsystemuserid | ✏️ Manager uit het primaire contract | De connector zoekt het Dynamics-ID van de manager op | ✏️ |
 | Test1 | ✏️ | Testveld | ✏️ |
 | Test2 | ✏️ | Testveld | ✏️ |
+| Test3 | ✏️ | Testveld | ✏️ |
 
 ## Permissies
 
