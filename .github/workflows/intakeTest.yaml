@@ -3,7 +3,7 @@
 # Template en bouwscript komen uit T4ETest/.github, er is niets nodig uit de Tools4everBV-organisatie.
 #
 # Pull request : bouwt het Word-bestand, te downloaden onder "Artifacts" bij de run
-# Handmatig    : bouwt het Word-bestand en maakt een prerelease met het bestand erbij
+# Handmatig    : bouwt het Word-bestand, vervangt het in de map intake en zet het bij een prerelease
 ##############################
 name: Intake test
 
@@ -51,10 +51,22 @@ jobs:
           name: intake-word
           path: dist/*.docx
 
+      - name: Vervang Word-bestand in de map intake
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          cp dist/*.docx intake/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intake/*.docx
+          git diff --cached --quiet || git commit -m "Intakedocument bijgewerkt naar v${VERSIE#v}"
+          git push
+
       - name: Maak testrelease
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${VERSIE#v}" dist/*.docx --target "$GITHUB_SHA" --prerelease \
-            --title "v${VERSIE#v}" --notes "Testrelease met intakedocument"
+          TAG="v${VERSIE#v}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$(git rev-parse HEAD)" --prerelease \
+            --title "$TAG" --notes "Testrelease met intakedocument"
+          gh release upload "$TAG" dist/*.docx --clobber
